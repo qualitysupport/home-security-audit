@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Security Audit: accounts and devices</title>
+<meta name="description" content="A 33-point security checkup for your household's accounts and devices. Free, offline, no account.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+/* VOICE: a calm auditor's checklist — plain, specific, one item at a time.
+   IDEA: an audit checklist for a household's accounts and devices, scored like a supplier audit.
+   PICTURE: the score by area as horizontal bars, with the failing critical items under it.
+   COLOUR and TYPE: deep ink field with green pass, orange fail; Outfit titles, Inter body.
+   LAYOUT: navigation, overview with score and area bars, then checklist, fix list, history. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#5a6b80,#93a6bd);--line:light-dark(#d5dee8,#22384f);--card:light-dark(#f5f8fb,#0f2135);--hero:light-dark(#10223a,#081120);--pass:light-dark(#1f8a4c,#3cc47a);--fail:#ff7a1a;--unk:light-dark(#b58900,#e3b341)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--fail);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{padding:8px 10px;width:100%;min-height:56px;resize:vertical}
+.note{color:var(--mute);font-size:14px}.msg{min-height:22px;font-size:14px;color:var(--mute);margin-top:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+.brand{font:600 18px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin-right:6px}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1}
+.links a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.links a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.io{display:flex;gap:8px}.io button{min-height:38px;font-size:14px}
+.disc{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;font-size:13px;color:var(--mute)}
+.disc p{margin:0 0 8px;max-width:80ch}
+.bn{background:var(--card);border-bottom:1px solid var(--line);font-size:14px;padding:8px 0}
+.bn b{color:var(--ink)}
+</style>
+<nav class="nav"><div class="wrap">
+  <span class="brand">Security Audit</span>
+  <div class="links">
+    <a href="#overview">Overview</a><a href="#checklist">Checklist</a><a href="#fixes">Fix list</a><a href="#history">History</a>
+  </div>
+  <div class="io"><button id="exp" type="button">Export backup</button><button id="imp" type="button">Import</button><input id="impf" type="file" accept=".json,application/json" hidden></div>
+</div></nav>
+<div class="bn" role="status"><div class="wrap" id="bn">Your answers are saved <b>only in this browser, on this computer</b>. Nothing is sent anywhere. Use <b>Export backup</b> to keep a copy.</div></div>
+
+<style>
+.hero{background:var(--hero);color:#e8f0f8}
+.hero .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 40px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero h1{font-size:clamp(28px,4vw,44px)}
+.hero p{margin:10px 0 0;color:#b9c8d8;max-width:60ch}
+.kp{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kp span{background:#ffffff14;border-radius:10px;padding:8px 12px;font-size:14px}
+.kp span b{font:600 20px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin-right:6px}
+.areas{display:grid;gap:10px;margin-top:8px}
+.ar{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;cursor:pointer;padding:6px 8px;border-radius:8px;border:0;background:none;text-align:left;min-height:44px}
+.ar:hover{background:var(--card)}
+.ar .bar{height:14px;border-radius:7px;background:var(--line);display:flex;overflow:hidden}
+.ar .bar i{display:block;height:100%}
+.ar .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.top3{display:grid;gap:10px;margin-top:12px}
+.t3{border:1px solid var(--line);border-left:5px solid var(--fail);border-radius:10px;padding:12px 14px}
+.t3 small{color:var(--mute);display:block}
+@media(max-width:760px){.hero .row{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.ar{grid-template-columns:110px minmax(0,1fr) 52px}}
+</style>
+<main id="v-overview" class="view">
+  <section class="band hero"><div class="wrap row">
+    <div class="ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#ffffff22" stroke-width="3.2"/><circle id="ringv" cx="18" cy="18" r="15.9" fill="none" stroke="#3cc47a" stroke-width="3.2" stroke-dasharray="0 100" stroke-linecap="round"/></svg><b id="score">—</b></div>
+    <div><h1 id="o-find">Loading your audit…</h1><p id="o-sub"></p>
+      <div class="kp"><span><b id="k-pass">0</b>pass</span><span><b id="k-fail">0</b>fail</span><span><b id="k-unk">0</b>don't know</span><span><b id="k-todo">0</b>not checked</span></div></div>
+  </div></section>
+  <section class="band"><div class="wrap cols">
+    <div><h2 style="font-size:22px">Score by area</h2><p class="note">Share of items that pass, shown once an area is fully checked. Click an area to open it in the checklist.</p><div class="areas" id="o-areas"></div>
+      <p class="note" style="margin-top:10px"><span style="color:var(--pass)">■</span> pass &nbsp; <span style="color:var(--fail)">■</span> fail &nbsp; <span style="color:var(--unk)">■</span> don't know &nbsp; <span style="color:var(--line)">■</span> not checked</p></div>
+    <div><h2 style="font-size:22px">Fix first</h2><p class="note">The highest-priority items that fail or that you couldn't confirm.</p><div class="top3" id="o-top"></div>
+      <h2 style="font-size:22px;margin-top:28px">Re-check</h2><p id="o-recheck" style="margin:8px 0 0"></p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button id="snap" class="pri" type="button">Save audit snapshot</button></div><div class="msg" id="snap-msg" role="status"></div></div>
+  </div></section>
+</main>
+
+<style>
+.flt{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.agroup{margin-top:28px}.agroup h2{font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.agroup h2 small{font:500 14px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mute)}
+.it{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:var(--bg)}
+.it.s-pass{border-left:5px solid var(--pass)}.it.s-fail{border-left:5px solid var(--fail)}.it.s-unk{border-left:5px solid var(--unk)}.it.s-na{opacity:.7}
+.ih{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.ih h3{font:600 17px Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;flex:1;min-width:220px}
+.pr{display:inline-block;font:600 12px Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:2px}
+.pr.Critical{background:#ffe2cf;color:#8a3300}.pr.High{background:#fff1c2;color:#6b5000}.pr.Medium{background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:none}
+.seg button{border:0;border-radius:0;min-height:40px;padding:0 12px;font-size:14px;background:var(--bg)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true].pass{background:var(--pass);color:#fff}.seg button[aria-pressed=true].fail{background:var(--fail);color:#fff}.seg button[aria-pressed=true].unk{background:var(--unk);color:#1b1400}.seg button[aria-pressed=true].na{background:var(--mute);color:var(--bg)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;margin-top:6px;font-size:15px}
+.how b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.how .full{grid-column:1/-1}
+.fixby{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:10px}
+@media(max-width:640px){.how{grid-template-columns:1fr}.seg button{padding:0 9px}}
+</style>
+<main id="v-checklist" class="view band" hidden><div class="wrap">
+  <h1 style="font-size:clamp(28px,4vw,40px)">Checklist</h1>
+  <p class="note" style="max-width:70ch;margin-top:8px">Work through one area at a time. Open "How to check" for the steps; mark each item Pass, Fail, Don't know or N/A. A failed item gets a fix-by date and goes on the fix list.</p>
+  <div class="flt"><label class="f">Area<select id="c-area"></select></label><label class="f">Show<select id="c-show"><option value="all">All items</option><option value="todo">Not checked yet</option><option value="open">Fail or don't know</option></select></label></div>
+  <div id="c-list"></div>
+</div></main>
+
+<style>
+.fx{display:grid;gap:10px;margin-top:16px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.fr .due{font-size:14px;color:var(--mute);white-space:nowrap}.fr .due.late{color:var(--fail);font-weight:600}
+.fr .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fr .acts button{min-height:40px;font-size:14px}
+.fr p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:640px){.fr{grid-template-columns:1fr}.fr .acts{justify-content:flex-start}}
+</style>
+<main id="v-fixes" class="view band" hidden><div class="wrap">
+  <h1 style="font-size:clamp(28px,4vw,40px)">Fix list</h1>
+  <p class="note" style="max-width:70ch;margin-top:8px">Everything that failed or that you couldn't confirm, most important first. Fix critical items within 7 days and the rest within 30. Mark an item fixed once you've done the fix and checked it.</p>
+  <div class="fx" id="f-list"></div>
+</div></main>
+
+<style>
+.hist{width:100%;border-collapse:collapse;margin-top:16px}
+.hist th,.hist td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.hist th{font-size:14px;color:var(--mute);font-weight:500}.hist td.r,.hist th.r{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<main id="v-history" class="view band" hidden><div class="wrap">
+  <h1 style="font-size:clamp(28px,4vw,40px)">History</h1>
+  <p class="note" style="max-width:70ch;margin-top:8px">One row per saved snapshot. Save one after the baseline audit and after each quarterly re-check to see the trend.</p>
+  <div style="overflow-x:auto"><table class="hist"><thead><tr><th>Date</th><th class="r">Score</th><th class="r">Pass</th><th class="r">Fail</th><th class="r">Don't know</th><th class="r">Critical open</th></tr></thead><tbody id="h-body"></tbody></table></div>
+</div></main>
+
+<footer class="disc"><div class="wrap">
+<p><b>For research and educational purposes only.</b> This checklist is a general self-assessment aid, not professional security advice, a penetration test or a guarantee of security. Steps and menu paths for third-party services change; check each provider's current documentation. You are responsible for changes you make to your own accounts and devices.</p>
+<p>Your data stays in this browser's local storage and is never transmitted. Clearing browser data, using a private window or switching browsers or computers will remove or hide it, so export a backup regularly and keep it somewhere safe. The backup file lists your security weak spots: treat it like a sensitive document.</p>
+<p>Provided "as is", without warranty of any kind. See LICENSE.</p>
+</div></footer>
+<script>
+{
+const A=[["email","Primary email"],["pass","Passwords"],["money","Banking and credit"],["cloud","Cloud storage"],["router","Home router and Wi-Fi"],["dev","Computers and phone"],["backup","Backups"],["social","Social media"],["vpn","VPN and public Wi-Fi"],["habits","Phishing habits"]];
+const AN=Object.fromEntries(A);
+const I=[
+["e1","email","Critical","Primary email has a unique, strong password","Open your password manager (or think honestly): is this password used anywhere else, and is it at least 14 characters?","Change it to a long random password from your password manager. Do this first: email can reset every other account."],
+["e2","email","Critical","Two-factor sign-in uses an app or security key, not text message","Google: myaccount.google.com → Security → 2-Step Verification. Proton: Settings → Account and password → Two-factor authentication.","Turn on an authenticator app (Google Authenticator, Authy, 1Password) or a security key. Remove SMS as a method if the account allows it."],
+["e3","email","Critical","Recovery phone, recovery email and backup codes are current","In the same security page, check the recovery phone and email belong to you today. Check you have printed or saved backup codes.","Update them, then save backup codes in your password manager or print them and store them with important papers."],
+["e4","email","High","Only your own devices are signed in","Google: Security → Your devices. Proton: Settings → Security → Sessions.","Sign out any device or session you don't recognize, then change the password."],
+["p1","pass","Critical","You use a password manager","Do you have one app (1Password, Bitwarden, Proton Pass, iCloud Keychain) that holds your passwords?","Install one, then move your email, bank and cloud passwords in first. Add others as you sign in to them."],
+["p2","pass","Critical","No reused or weak passwords on important accounts","Open the password manager's security report (Watchtower, Password Health or similar).","Change every reused or weak password on email, banking, cloud storage and social accounts, most important first."],
+["p3","pass","High","The password manager itself has a strong master password and two-factor sign-in","Check its account settings.","Use a long passphrase you don't use anywhere else, and turn on two-factor sign-in."],
+["m1","money","Critical","Two-factor sign-in on bank, card and brokerage accounts","Check the security settings in each bank and card app or website.","Turn it on everywhere it's offered; prefer an app or push approval over text message."],
+["m2","money","High","Transaction alerts are on","Check each bank and card app's notification settings.","Turn on alerts for every card purchase and every transfer, or at least anything over $50."],
+["m3","money","High","Credit is frozen at Equifax, Experian and TransUnion","Sign in to each bureau's site. A freeze is free and stops new accounts being opened in your name.","Freeze at all three. Unfreeze temporarily only when you apply for credit."],
+["m4","money","High","Mobile carrier account has a PIN or port-out lock","Check your carrier account (security or number lock settings).","Set an account PIN and turn on number-transfer lock. This blocks SIM-swap attacks on text-message codes."],
+["c1","cloud","Critical","Two-factor sign-in on every cloud storage account","Check Google Drive, Proton Drive, iCloud, Dropbox or OneDrive security settings.","Turn it on for each one you use."],
+["c2","cloud","High","No sensitive files shared with \"anyone with the link\"","Google Drive: search for shared files; Dropbox and iCloud: open the Shared view. Look for tax, ID, medical and financial files.","Change them to specific people only, or stop sharing."],
+["c3","cloud","Medium","Old devices removed from cloud accounts","Check the devices list in each cloud account.","Remove phones and computers you no longer use."],
+["c4","cloud","Medium","Third-party apps with access have been reviewed","Google: Security → Your connections to third-party apps. Do the same in other accounts.","Remove anything you don't use or don't recognize."],
+["r1","router","Critical","Router admin password has been changed from the default","Open the router admin page (often 192.168.1.1 or 192.168.0.1, or the router's app). Is the password still the one printed on the sticker?","Change it to a strong unique password and save it in the password manager."],
+["r2","router","High","Router firmware is current and the router still gets updates","Check the firmware or update page in the router's admin. Search the model number to see if it's end-of-life.","Turn on automatic updates. Replace routers that no longer receive updates."],
+["r3","router","High","Wi-Fi uses WPA2 or WPA3 with a strong passphrase","Check wireless security settings in the router admin.","Set WPA3 (or WPA2/WPA3 mixed) with a passphrase of at least 14 characters."],
+["r4","router","High","Remote administration and WPS are turned off","Look for Remote management, Remote access and WPS in the router admin.","Turn both off unless you have a specific need."],
+["r5","router","Medium","Visitors and smart devices use a guest network","Check whether a guest network is set up and what is connected to the main one.","Create a guest network and move TVs, smart speakers and visitors onto it."],
+["d1","dev","Critical","Automatic updates are on for every computer","Mac: System Settings → General → Software Update. Windows: Settings → Windows Update.","Turn on automatic updates and install anything pending."],
+["d2","dev","Critical","Automatic updates are on for your phone","iPhone: Settings → General → Software Update. Android: Settings → System → Software update.","Turn on automatic updates and install anything pending."],
+["d3","dev","High","Computer disk encryption is on","Mac: FileVault in Privacy & Security. Windows: Device encryption or BitLocker.","Turn it on and keep the recovery key in your password manager."],
+["d4","dev","High","Screen lock on every device, locking within 5 minutes","Check lock settings on computers, phone and tablet.","Set a PIN, password or biometric lock with a short auto-lock time."],
+["d5","dev","Medium","Find My / remote wipe is on","Check Find My (Apple) or Find My Device (Google/Windows).","Turn it on so a lost device can be located or erased."],
+["b1","backup","Critical","Important files have a copy off the device","Do tax records, IDs, photos and work files exist somewhere other than one computer (cloud or an external drive)?","Set up automatic cloud backup or Time Machine / File History to an external drive."],
+["b2","backup","High","A test restore has been done in the last 3 months","Can you remember restoring a file from backup recently?","Restore one file from backup now to prove it works, and note the date."],
+["b3","backup","Medium","Phone photos and messages are backed up","Check iCloud Backup or Google One backup on the phone.","Turn on automatic phone backup."],
+["s1","social","High","Two-factor sign-in on every social account","Check security settings on Facebook, Instagram, LinkedIn, X and others you use.","Turn it on for each one, using an app rather than text message where possible."],
+["s2","social","Medium","Unknown sessions and old third-party apps removed","Check \"Where you're logged in\" and connected apps on each platform.","Log out unknown sessions and remove apps you don't use."],
+["s3","social","Medium","Birthday, address and phone number aren't public","View your profiles as the public would see them.","Hide or remove them. They are the details used to answer security questions and steal identities."],
+["v1","vpn","Medium","A VPN is used on public Wi-Fi (airports, hotels, cafés)","Do you have a VPN on your phone and laptop, and do you use it when away from home?","Use a reputable paid VPN, or your phone's hotspot instead of public Wi-Fi."],
+["h1","habits","High","You verify unexpected requests through a known number","When a call, text or email asks for money, codes or passwords, do you hang up and call back on a number you look up yourself?","Make it a rule: never give a code or password to someone who contacted you first."]];
+const IT=I.map(([id,area,pri,q,how,fix])=>({id,area,pri,q,how,fix}));
+const PRI={Critical:0,High:1,Medium:2};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pdate=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=pdate(s);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdate=s=>s?pdate(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+const days=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5);
+let ans={},hist=[],cArea="",openItem=null;
+const KEY="security-audit.v1";let storeOK=true;
+function load(){try{const r=localStorage.getItem(KEY);if(!r)return;const d=JSON.parse(r);if(d&&typeof d==="object"){ans=clean(d.answers);hist=cleanH(d.audits)}}catch(e){storeOK=false}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({app:"security-audit",version:1,saved:new Date().toISOString(),answers:ans,audits:hist}));return true}catch(e){storeOK=false;warn();return false}}
+function clean(o){const r={};if(o&&typeof o==="object")for(const k of Object.keys(o)){if(!IT.some(i=>i.id===k))continue;const a=o[k]||{},x={};if(["pass","fail","unk","na",""].includes(a.s))x.s=a.s;for(const f of["at","fixBy"])if(typeof a[f]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(a[f]))x[f]=a[f];if(typeof a.note==="string")x.note=a.note.slice(0,4000);r[k]=x}return r}
+function cleanH(l){return(Array.isArray(l)?l:[]).filter(h=>h&&/^\d{4}-\d{2}-\d{2}$/.test(h.date)).map(h=>{const x={date:h.date,score:Number.isFinite(h.score)?h.score:null};for(const f of["pass","fail","unk","na","todo","crit"])x[f]=Number.isFinite(h[f])?h[f]:0;return x}).sort((a,b)=>a.date<b.date?1:-1)}
+function warn(){const b=document.getElementById("bn");if(b)b.innerHTML="<b>This browser isn't letting the app save.</b> Private windows and some privacy settings block local storage. Your answers will be lost when you close the tab unless you use Export backup."}
+const st=id=>(ans[id]&&ans[id].s)||"";
+
+function counts(list){const c={pass:0,fail:0,unk:0,na:0,todo:0};list.forEach(i=>{const s=st(i.id);c[s||"todo"]++});return c}
+function score(c){const d=c.pass+c.fail+c.unk;return d&&!c.todo?Math.round(c.pass/d*100):null}
+function save(id){persist()}
+function setStatus(id,s){const it=IT.find(x=>x.id===id),a=Object.assign({},ans[id]||{});a.s=s;a.at=today();if(s==="fail"&&!a.fixBy)a.fixBy=addDays(today(),it.pri==="Critical"?7:30);if(s!=="fail"&&s!=="unk")delete a.fixBy;if(s==="unk"&&!a.fixBy)a.fixBy=addDays(today(),14);if(!s)delete a.at;ans[id]=a;save(id);render()}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  const c=counts(IT),sc=score(c),checked=c.pass+c.fail+c.unk+c.na;
+  $("score").textContent=sc!=null?sc+"%":c.todo&&checked?checked+"/"+IT.length:"—";$("ringv").setAttribute("stroke-dasharray",(sc??(c.todo?checked/IT.length*100:0))+" 100");$("ringv").style.visibility=sc||(c.todo&&checked)?"visible":"hidden";$("ringv").setAttribute("stroke",sc==null?"#93a6bd":sc>=85?"#3cc47a":sc>=60?"#e3b341":"#ff7a1a");
+  const crit=IT.filter(i=>i.pri==="Critical"&&(st(i.id)==="fail"||st(i.id)==="unk")).length;
+  $("o-find").textContent=!checked?"Start your baseline audit":crit?`${crit} critical item${crit>1?"s":""} to fix`:c.todo?`${c.todo} items left to check`:"No critical gaps";
+  $("o-sub").textContent=!checked?`${IT.length} checks across ${A.length} areas. Most take a minute or two. Start with Primary email: it protects everything else.`:c.todo?`${checked} of ${IT.length} items checked. Your score appears once every item is marked.`:`All ${IT.length} items checked. Score is the share of applicable items that pass.`;
+  $("k-pass").textContent=c.pass;$("k-fail").textContent=c.fail;$("k-unk").textContent=c.unk;$("k-todo").textContent=c.todo;
+  $("o-areas").innerHTML=A.map(([k,n])=>{const l=IT.filter(i=>i.area===k),cc=counts(l),t=l.length-cc.na||1,s=score(cc);
+    return `<button type="button" class="ar" data-a="${k}"><span>${esc(n)}</span><span class="bar" role="img" aria-label="${esc(n)}: ${cc.pass} pass, ${cc.fail} fail, ${cc.unk} don't know, ${cc.todo} not checked">`+[["pass","var(--pass)"],["fail","var(--fail)"],["unk","var(--unk)"]].map(([s2,col])=>`<i style="width:${cc[s2]/t*100}%;background:${col}"></i>`).join("")+`</span><span class="pct">${s!=null?s+"%":cc.todo&&cc.todo<l.length?(l.length-cc.todo)+"/"+l.length:"—"}</span></button>`}).join("");
+  $("o-areas").querySelectorAll(".ar").forEach(b=>b.onclick=()=>{cArea=b.dataset.a;location.hash="#checklist"});
+  const open=IT.filter(i=>st(i.id)==="fail"||st(i.id)==="unk").sort((a,b)=>PRI[a.pri]-PRI[b.pri]||(st(a.id)==="fail"?-1:1)).slice(0,4);
+  const nxt=IT.filter(i=>!st(i.id)).sort((a,b)=>PRI[a.pri]-PRI[b.pri]).slice(0,3);
+  $("o-top").innerHTML=open.length?open.map(i=>`<div class="t3"><small>${esc(AN[i.area])} · ${esc(i.pri)} · ${st(i.id)==="fail"?"fails":"not confirmed"}</small><b>${esc(i.q)}</b><small style="margin-top:4px">${esc(i.fix)}</small></div>`).join(""):nxt.length?`<p class="note">Nothing failing yet. Next to check:</p>`+nxt.map(i=>`<div class="t3" style="border-left-color:var(--line)"><small>${esc(AN[i.area])} · ${esc(i.pri)}</small><b>${esc(i.q)}</b></div>`).join(""):`<p class="note">Every item passes or doesn't apply.</p>`;
+  const last=hist[0];
+  $("o-recheck").textContent=last?(()=>{const due=addDays(last.date,90),d=days(today(),due);return `Last snapshot ${fdate(last.date)} (${last.score==null?"not fully checked":last.score+"%"}). Quarterly re-check ${d<0?"overdue since":"due"} ${fdate(due)}${d<0?"":` (in ${d} days)`}. At the re-check, review every item that failed or that you marked don't know, plus the email and router items.`})():"No snapshot yet. Save one when you finish the baseline audit; the quarterly re-check is due 90 days later.";
+}
+$("snap").onclick=async()=>{const c=counts(IT),sc=score(c),crit=IT.filter(i=>i.pri==="Critical"&&(st(i.id)==="fail"||st(i.id)==="unk")).length;
+  const rec={date:today(),score:sc,pass:c.pass,fail:c.fail,unk:c.unk,na:c.na,todo:c.todo,crit};
+  hist=[rec].concat(hist.filter(h=>h.date!==rec.date));$("snap-msg").textContent=persist()?`Snapshot saved for ${fdate(today())}.`:"Couldn't save the snapshot in this browser. Export a backup instead.";render()};
+
+/* ---------- checklist ---------- */
+function renderChecklist(){
+  $("c-area").innerHTML=`<option value="">All areas</option>`+A.map(([k,n])=>`<option value="${k}"${cArea===k?" selected":""}>${esc(n)}</option>`).join("");
+  const show=$("c-show").value;
+  const groups=A.filter(([k])=>!cArea||cArea===k).map(([k,n])=>{const l=IT.filter(i=>i.area===k).filter(i=>show==="all"||(show==="todo"?!st(i.id):(st(i.id)==="fail"||st(i.id)==="unk")));const cc=counts(IT.filter(i=>i.area===k));
+    if(!l.length)return"";
+    return `<section class="agroup"><h2>${esc(n)}<small>${cc.pass} of ${IT.filter(i=>i.area===k).length-cc.na} pass</small></h2>`+l.map(i=>{const a=ans[i.id]||{},s=a.s||"";
+      return `<div class="it ${s?"s-"+s:""}" data-id="${i.id}"><div class="ih"><h3><span class="pr ${i.pri}">${i.pri}</span>${esc(i.q)}</h3><div class="seg" role="group" aria-label="Result">`+[["pass","Pass"],["fail","Fail"],["unk","Don't know"],["na","N/A"]].map(([v,l2])=>`<button type="button" class="${v}" data-s="${v}" aria-pressed="${s===v}">${l2}</button>`).join("")+`</div></div>
+      <details${openItem===i.id?" open":""}><summary>How to check and fix</summary><div class="how"><div><b>How to check</b>${esc(i.how)}</div><div><b>How to fix</b>${esc(i.fix)}</div><label class="f full">Notes<textarea data-note placeholder="What you found, which accounts, what you changed">${esc(a.note||"")}</textarea></label></div></details>
+      ${s==="fail"||s==="unk"?`<div class="fixby"><label class="f">${s==="fail"?"Fix by":"Find out by"}<input type="date" data-fix value="${esc(a.fixBy||"")}"></label><span class="note">${s==="fail"?"On the fix list until marked fixed.":"On the fix list until you confirm it."}</span></div>`:""}${s&&a.at?`<p class="note" style="margin:8px 0 0">Checked ${esc(fdate(a.at))}</p>`:""}</div>`}).join("")+`</section>`}).join("");
+  $("c-list").innerHTML=groups||`<div class="note" style="margin-top:24px">Nothing to show with this filter.</div>`;
+  $("c-list").querySelectorAll(".it").forEach(card=>{const id=card.dataset.id;
+    card.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{openItem=id;setStatus(id,b.dataset.s===st(id)?"":b.dataset.s)});
+    const n=card.querySelector("[data-note]");n.onchange=()=>{ans[id]=Object.assign({},ans[id]||{},{note:n.value});save(id)};
+    const f=card.querySelector("[data-fix]");if(f)f.onchange=()=>{ans[id]=Object.assign({},ans[id]||{},{fixBy:f.value||null});save(id)};
+    card.querySelector("details").ontoggle=e=>{if(e.target.open)openItem=id}});
+}
+$("c-area").onchange=e=>{cArea=e.target.value;renderChecklist()};$("c-show").onchange=renderChecklist;
+
+/* ---------- fixes ---------- */
+function renderFixes(){
+  const l=IT.filter(i=>st(i.id)==="fail"||st(i.id)==="unk").sort((a,b)=>PRI[a.pri]-PRI[b.pri]||String((ans[a.id]||{}).fixBy).localeCompare(String((ans[b.id]||{}).fixBy)));
+  $("f-list").innerHTML=l.length?l.map(i=>{const a=ans[i.id]||{},s=a.s,late=a.fixBy&&a.fixBy<today();
+    return `<div class="fr" data-id="${i.id}"><div><span class="pr ${i.pri}">${i.pri}</span><b>${esc(i.q)}</b><p>${esc(AN[i.area])} · ${s==="fail"?esc(i.fix):"Not confirmed yet: "+esc(i.how)}</p>${a.note?`<p>Note: ${esc(a.note)}</p>`:""}</div>
+    <div class="acts"><span class="due${late?" late":""}">${a.fixBy?(late?"Overdue since ":"By ")+esc(fdate(a.fixBy)):""}</span>${s==="fail"?`<button type="button" class="pri" data-fixed>Mark fixed</button>`:`<button type="button" data-ok>It passes</button><button type="button" data-no>It fails</button>`}</div></div>`}).join(""):`<div class="note">Nothing on the fix list. ${counts(IT).todo?"Keep going with the checklist.":"Everything checked passes or doesn't apply."}</div>`;
+  $("f-list").querySelectorAll(".fr").forEach(r=>{const id=r.dataset.id;const b1=r.querySelector("[data-fixed]");if(b1)b1.onclick=()=>setStatus(id,"pass");const b2=r.querySelector("[data-ok]");if(b2)b2.onclick=()=>setStatus(id,"pass");const b3=r.querySelector("[data-no]");if(b3)b3.onclick=()=>{ans[id]=Object.assign({},ans[id]||{});delete ans[id].fixBy;setStatus(id,"fail")}});
+}
+
+/* ---------- history ---------- */
+function renderHistory(){$("h-body").innerHTML=hist.length?hist.map(h=>`<tr><td>${esc(fdate(h.date))}</td><td class="r">${h.score==null?"—":esc(h.score)+"%"}</td><td class="r">${esc(h.pass)}</td><td class="r">${esc(h.fail)}</td><td class="r">${esc(h.unk)}</td><td class="r">${esc(h.crit)}</td></tr>`).join(""):`<tr><td colspan="6" class="note">No snapshots yet. Save one from the Overview when your baseline audit is done.</td></tr>`}
+
+/* ---------- routing and data ---------- */
+const V=["overview","checklist","fixes","history"];
+const cur=()=>{const h=location.hash.slice(1);return V.includes(h)?h:"overview"};
+function busy(){const a=document.activeElement;return a&&a.matches&&a.matches("textarea,input[type=date]")}
+let pend=false;
+function render(){if(busy()){pend=true;return}pend=false;const v=cur();V.forEach(x=>$("v-"+x).hidden=x!==v);
+  document.querySelectorAll(".links a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+  if(v==="overview")renderOverview();else if(v==="checklist")renderChecklist();else if(v==="fixes")renderFixes();else renderHistory()}
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(pend)render()},0));
+render();
+$("exp").onclick=()=>{const data={app:"security-audit",version:1,exported:new Date().toISOString(),answers:ans,audits:hist};
+  const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=`security-audit-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$("imp").onclick=()=>$("impf").click();
+$("impf").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>2e6){alertMsg("That file is too large to be a backup from this app.");return}
+  const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(x){alertMsg("That file isn't a valid backup.");return}
+    if(!d||d.app!=="security-audit"){alertMsg("That file isn't a Security Audit backup.");return}
+    const na=clean(d.answers),nh=cleanH(d.audits),have=Object.keys(ans).length+hist.length;
+    if(have&&!confirmBox(`Replace the ${Object.keys(ans).length} answers and ${hist.length} snapshots in this browser with the backup from ${String(d.exported||d.saved||"").slice(0,10)||"that file"}? Export first if you want to keep the current ones.`))return;
+    ans=na;hist=nh;persist();render();alertMsg(`Imported ${Object.keys(na).length} answer${Object.keys(na).length===1?"":"s"} and ${nh.length} snapshot${nh.length===1?"":"s"}.`)};r.readAsText(f)};
+function alertMsg(t){const b=$("bn");b.textContent=t;setTimeout(()=>{b.innerHTML=storeOK?"Your answers are saved <b>only in this browser, on this computer</b>. Nothing is sent anywhere. Use <b>Export backup</b> to keep a copy.":b.innerHTML},6000)}
+function confirmBox(t){return window.confirm(t)}
+window.addEventListener("storage",e=>{if(e.key===KEY){load();render()}});
+load();if(!storeOK)warn();render();
+}
+</script>
+</body>
+</html>
